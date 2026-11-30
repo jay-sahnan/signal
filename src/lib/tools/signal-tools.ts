@@ -352,7 +352,7 @@ export const createSignal = tool({
       .optional()
       .describe("Tool name from allTools (for tool_call type)"),
     config: z
-      .record(z.unknown())
+      .record(z.string(), z.unknown())
       .default({})
       .describe(
         "Execution config: search queries, script params, or instructions",
@@ -440,7 +440,7 @@ export const updateSignal = tool({
       .optional()
       .describe("New tool name (for tool_call type)"),
     config: z
-      .record(z.unknown())
+      .record(z.string(), z.unknown())
       .optional()
       .describe("Replacement execution config (full object, not a merge)"),
   }),

@@ -9,7 +9,7 @@ export function jsonSchemaToZod(schema: JSONSchema7): ZodTypeAny {
     );
     return zodValues.length === 1
       ? zodValues[0]
-      : z.union(zodValues as [ZodTypeAny, ZodTypeAny, ...ZodTypeAny[]]);
+      : z.union(zodValues);
   }
 
   const t = schema.type;
