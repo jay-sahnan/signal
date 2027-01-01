@@ -11,6 +11,8 @@ describe("mcp registry", () => {
   it("exposes every agent tool except the UI-only exclusions", () => {
     const names = mcpToolList().map((t) => t.name);
     expect(names).toContain("searchCompanies");
+    expect(names).toContain("listCampaigns");
+    expect(names).toContain("getCampaign");
     expect(names).toContain("deleteCompanies");
     expect(names).not.toContain("openPage");
     // Voice tools need the chat UI's swipe run; useless over MCP.
